@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 — Genetic Engineering & Biotechnology</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#B84F00;--orange2:#cc5800;--orange-lt:#FFF0E5;--orange-xlt:#FFF8F4;--green:#1A6B3C;--green-lt:#E6F4EA;--navy:#1B3A6B;--navy-lt:#EBF0FA;--teal:#0B6E6E;--purple:#5535A3;--purple-lt:#EDE7F6;--red:#9B1C1C;--red-lt:#FFF0F0;--ink:#0F1B2D;--muted:#6B7280;--border:#D1D9E6;--bg:#FDF5EF;--correct:#1A6B3C;--correct-lt:#E6F4EA;--wrong:#9B1C1C;--wrong-lt:#FFF0F0;--shadow:0 2px 16px rgba(184,79,0,.12)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.banner{background:linear-gradient(90deg,var(--orange),#e06020);text-align:center;padding:7px;font-size:13px;font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif}
+.nav{background:var(--orange);padding:0 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.2);overflow-x:auto}
+.nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;font-weight:700;padding:14px 14px;display:block;transition:all .15s;white-space:nowrap;font-family:'Space Grotesk',sans-serif}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.nav .brand{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff;padding:14px 18px 14px 0;border-right:1px solid rgba(255,255,255,.2);margin-right:4px;white-space:nowrap}
+.hero{background:var(--orange);padding:52px 24px 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 30%,#cc6020,transparent),radial-gradient(ellipse 40% 60% at 5% 85%,#5a1a00,transparent);pointer-events:none}
+.hero-inner{max-width:860px;margin:0 auto;position:relative}
+.hero-tag{font-family:'Fira Code',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#FFC899;margin-bottom:14px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,46px);font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px}
+.hero h1 em{color:#F9D954;font-style:normal}
+.hero-sub{font-size:15px;color:#FFC899;max-width:560px;line-height:1.6;margin-bottom:28px;font-family:'Space Grotesk',sans-serif}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;font-size:12px;color:#FFD8B5;display:flex;align-items:center;gap:6px;font-family:'Space Grotesk',sans-serif}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#F9D954}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+.sec{margin-bottom:56px}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-num{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;color:var(--orange)}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:2px;font-family:'Space Grotesk',sans-serif}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:12px}
+.card p{font-size:14.5px;line-height:1.75;color:#374151;margin-bottom:14px}
+.card p:last-child{margin-bottom:0}
+.key{font-weight:700;color:var(--orange);background:var(--orange-xlt);padding:1px 5px;border-radius:3px;font-family:'Space Grotesk',sans-serif;font-size:13.5px}
+.callout{background:var(--orange-lt);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:14px;color:var(--orange)}
+.callout strong{display:block;margin-bottom:4px;font-family:'Space Grotesk',sans-serif}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:540px){.tool-grid{grid-template-columns:1fr}}
+.tool-card{border-radius:12px;padding:16px;border:1px solid var(--border)}
+.tool-card h5{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px}
+.tool-card p{font-size:13px;margin-bottom:0;line-height:1.6}
+.tc-orange{background:var(--orange-lt);border-color:#F0B987}.tc-orange h5{color:var(--orange)}
+.tc-green{background:var(--green-lt);border-color:#97CB9E}.tc-green h5{color:var(--green)}
+.tc-navy{background:var(--navy-lt);border-color:#ADC2E5}.tc-navy h5{color:var(--navy)}
+.tc-purple{background:var(--purple-lt);border-color:#C3ADEE}.tc-purple h5{color:var(--purple)}
+.tc-teal{background:#E0F4F4;border-color:#A0D8D8}.tc-teal h5{color:var(--teal)}
+.tc-red{background:var(--red-lt);border-color:#FCA5A5}.tc-red h5{color:var(--red)}
+/* gel electrophoresis interactive */
+.gel-demo{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.gel-demo h4{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--orange);margin-bottom:8px}
+.gel-demo p{font-size:14px;color:var(--muted);margin-bottom:20px;font-family:'Space Grotesk',sans-serif}
+.gel-wrap{background:#0a0a0a;border-radius:12px;padding:20px;margin:16px 0;overflow-x:auto}
+.gel-lanes{display:flex;gap:20px;align-items:flex-end;min-height:320px;position:relative}
+.gel-lane{display:flex;flex-direction:column;align-items:center;gap:0;min-width:64px}
+.lane-label{color:#9CA3AF;font-family:'Fira Code',monospace;font-size:11px;margin-bottom:8px;text-align:center}
+.lane-well{width:52px;height:18px;background:#2d2d2d;border-radius:3px 3px 0 0;border:1px solid #444;display:flex;align-items:center;justify-content:center}
+.lane-track{width:52px;background:#1a1a1a;border:1px solid #333;flex:1;position:relative;min-height:260px;border-radius:0 0 4px 4px}
+.band{position:absolute;height:6px;background:var(--orange);border-radius:2px;width:44px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .5s,top .6s;box-shadow:0 0 6px rgba(184,79,0,.6)}
+.band.show{opacity:1}
+.band-label{position:absolute;right:-44px;font-family:'Fira Code',monospace;font-size:10px;color:#9CA3AF;white-space:nowrap}
+.gel-run-btn{padding:10px 20px;background:var(--orange);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif;margin-bottom:8px}
+.gel-run-btn:hover{background:var(--orange2)}
+.gel-note{font-size:13px;color:var(--muted);font-family:'Space Grotesk',sans-serif}
+/* ethics scenario */
+.ethics-card{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:28px;color:#fff;margin-bottom:20px}
+.ethics-card h4{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#F9D954;margin-bottom:12px}
+.ethics-card p{font-size:14.5px;line-height:1.75;color:#C8D8F0;margin-bottom:12px}
+.ethics-q{background:rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:14px;color:#E8D8F8}
+.ethics-q strong{display:block;color:#F9D954;margin-bottom:6px;font-family:'Space Grotesk',sans-serif;font-size:13px}
+/* MCQ */
+.mcq-card{background:#fff;border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px}
+.mcq-q{font-size:15px;font-weight:600;margin-bottom:18px;line-height:1.5;font-family:'Space Grotesk',sans-serif}
+.mcq-q .qn{font-family:'Fira Code',monospace;font-size:11px;background:var(--orange);color:#fff;padding:2px 8px;border-radius:4px;margin-right:8px}
+.mcq-opts{display:flex;flex-direction:column;gap:8px}
+.opt{padding:12px 16px;border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:14px;transition:all .15s;background:#fff;display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;font-family:'Lora',serif}
+.opt:hover:not(.locked){border-color:var(--orange);background:var(--orange-xlt)}
+.opt .ltr{font-family:'Fira Code',monospace;font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0;margin-top:1px;min-width:18px}
+.opt.correct{border-color:var(--correct);background:var(--correct-lt)}.opt.correct .ltr{color:var(--correct)}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-lt)}.opt.wrong .ltr{color:var(--wrong)}
+.opt.locked{cursor:default}
+.fb{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:13.5px;line-height:1.6;display:none}
+.fb.show{display:block}
+.fb.correct{background:var(--correct-lt);border:1px solid #86EFAC;color:var(--correct)}
+.fb.wrong{background:var(--wrong-lt);border:1px solid #FCA5A5;color:var(--wrong)}
+.fb-h{font-weight:700;margin-bottom:6px;font-family:'Space Grotesk',sans-serif}
+/* criterion D guide */
+.crit-d{background:linear-gradient(135deg,var(--purple),#7750cc);border-radius:16px;padding:28px;color:#fff;margin-bottom:20px}
+.crit-d h4{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#F9D954;margin-bottom:14px}
+.crit-d p{font-size:14px;color:#D8C8FF;line-height:1.7;margin-bottom:12px}
+.crit-d .level{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.crit-d .level strong{display:block;color:#F9D954;margin-bottom:4px;font-family:'Space Grotesk',sans-serif;font-size:13px}
+/* flashcards */
+.fc-progress{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.fc-dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:background .3s}
+.fc-dot.known{background:var(--correct)}.fc-dot.studying{background:#F59E0B}
+.flashcard{perspective:1000px;height:200px;cursor:pointer;margin-bottom:16px}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.fc-front{background:var(--orange);color:#fff}
+.fc-lbl{font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#FFC899;margin-bottom:12px}
+.fc-term{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;line-height:1.2}
+.fc-back{background:#fff;border:2px solid var(--border);transform:rotateY(180deg)}
+.fc-def{font-size:14px;color:var(--ink);line-height:1.6;font-family:'Lora',serif}
+.fc-ex{font-size:12.5px;color:var(--muted);margin-top:8px;font-style:italic}
+.fc-hint{font-size:12px;text-align:center;color:var(--muted);margin-bottom:16px;font-family:'Space Grotesk',sans-serif}
+.fc-acts{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.fc-btn{padding:10px 24px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif}
+.fc-btn.got{background:var(--correct);color:#fff}
+.fc-btn.again{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.fc-ct{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;font-family:'Space Grotesk',sans-serif}
+.fc-done{background:#fff;border-radius:16px;padding:40px;text-align:center;box-shadow:var(--shadow);display:none}
+.fc-done h3{font-family:'Space Grotesk',sans-serif;font-size:21px;color:var(--orange);margin-bottom:8px}
+.fc-done p{color:var(--muted);margin-bottom:20px;font-family:'Space Grotesk',sans-serif}
+.fc-restart{padding:12px 28px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif}
+.sum{background:linear-gradient(135deg,var(--orange),#cc5000);border-radius:16px;padding:32px;color:#fff;margin-bottom:20px}
+.sum h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:16px}
+.sum-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.sum-g{grid-template-columns:1fr}}
+.si{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;font-size:13.5px;color:#FFD8B5;line-height:1.5;font-family:'Lora',serif}
+.si strong{display:block;color:#fff;margin-bottom:4px;font-size:13px;font-family:'Space Grotesk',sans-serif}
+</style>
+</head>
+<body>
+
+<div class="banner">🗓️ Unit 5 Assessment: <strong>April 8</strong> — <span id="dl"></span> days away. Biotech is on the test. Know it cold!</div>
+
+<nav class="nav">
+  <div class="brand">Unit 5 · L4</div>
+  <a href="#reading">📖 Reading</a>
+  <a href="#check">✅ Check</a>
+  <a href="#gel">🔬 Gel Lab</a>
+  <a href="#ethics">⚖️ Ethics</a>
+  <a href="#cards">🃏 Flashcards</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">MYP Biology · Unit 5 · Lesson 4 of 4</div>
+    <h1>Genetic Engineering<br>& <em>Biotechnology</em></h1>
+    <p class="hero-sub">For the first time in history, humans can rewrite the genetic code of living organisms. What tools do we use? What have we built? What should we NOT do? Use this page with your student handout.</p>
+    <div class="pills">
+      <div class="pill"><div class="dot"></div>Molecular toolkit</div>
+      <div class="pill"><div class="dot"></div>Gel electrophoresis</div>
+      <div class="pill"><div class="dot"></div>Real-world applications</div>
+      <div class="pill"><div class="dot"></div>Ethics & Criterion D</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ① READING -->
+<div class="sec" id="reading">
+  <div class="sec-hdr">
+    <div class="sec-num">1</div>
+    <div><div class="sec-title">The Reading</div><div class="sec-sub">Read all sections — comprehension questions follow. Use the slideshow for additional visuals.</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--orange)">🔧 The Molecular Toolkit</h3>
+    <p><span class="key">Genetic engineering</span> means deliberately modifying an organism's DNA to change its traits. Scientists have developed a powerful set of molecular tools to cut, copy, paste, and edit DNA with increasing precision.</p>
+    <div class="tool-grid">
+      <div class="tool-card tc-orange"><h5>✂️ Restriction Enzymes</h5><p>Molecular scissors that cut DNA at SPECIFIC short sequences (recognition sites). Each restriction enzyme has its own unique cutting sequence. Creates sticky ends that can bond with complementary sequences.</p></div>
+      <div class="tool-card tc-green"><h5>🔗 DNA Ligase</h5><p>The molecular "glue" — joins DNA fragments together at their sticky ends. Used after restriction enzymes have cut. Creates stable covalent bonds between fragments from different sources.</p></div>
+      <div class="tool-card tc-navy"><h5>📋 PCR</h5><p>Polymerase Chain Reaction — amplifies (copies) a tiny sample of DNA into millions of copies within hours. Essential for forensics, paternity tests, and COVID-19 testing. Needs primers (short DNA sequences) to work.</p></div>
+      <div class="tool-card tc-purple"><h5>⚡ Gel Electrophoresis</h5><p>Separates DNA fragments by SIZE using electric current through a gel. Smaller fragments travel FARTHER (more distance from wells). Creates banding patterns used to compare DNA samples. Basis of DNA fingerprinting.</p></div>
+      <div class="tool-card tc-teal"><h5>🎯 CRISPR-Cas9</h5><p>The most precise gene-editing tool today. A guide RNA directs the Cas9 protein to cut at a SPECIFIC DNA sequence. The cell's own repair machinery can then delete, correct, or insert sequences. Works in virtually any organism.</p></div>
+      <div class="tool-card tc-red"><h5>🔬 Recombinant DNA</h5><p>DNA formed by combining sequences from two or more different sources (even different species). Made using restriction enzymes + ligase. Used to create transgenic organisms — organisms that carry a gene from another species.</p></div>
+    </div>
+    <div class="callout"><strong>Remember: Restriction Enzymes + Ligase = the cut-and-paste duo.</strong>Restriction enzymes cut. Ligase joins. Together, they allow scientists to take a gene from one organism (like the human insulin gene) and insert it into another organism (like bacteria) to create recombinant DNA.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--orange)">⚡ Gel Electrophoresis — How It Works</h3>
+    <p>Gel electrophoresis is one of the most important techniques in genetics. It separates DNA by size so scientists can compare DNA from different individuals or identify specific genes.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0">
+      <div style="background:var(--orange-xlt);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 8px 8px 0"><strong style="color:var(--orange);display:block;margin-bottom:4px;font-family:'Space Grotesk',sans-serif">Step 1 — Load the DNA</strong>DNA samples are loaded into wells at one end of the gel (like tiny pockets cut into the gel material).</div>
+      <div style="background:var(--orange-xlt);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 8px 8px 0"><strong style="color:var(--orange);display:block;margin-bottom:4px;font-family:'Space Grotesk',sans-serif">Step 2 — Apply electricity</strong>An electric current is passed through the gel. DNA is negatively charged, so it moves TOWARD the positive end (opposite end from the wells).</div>
+      <div style="background:var(--orange-xlt);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 8px 8px 0"><strong style="color:var(--orange);display:block;margin-bottom:4px;font-family:'Space Grotesk',sans-serif">Step 3 — Separation by size</strong>SMALLER fragments move FASTER and FARTHER through the gel. LARGER fragments get stuck and don't move as far. After a set time, each sample shows a unique "banding pattern."</div>
+      <div style="background:var(--orange-xlt);border-left:4px solid var(--orange);padding:12px 16px;border-radius:0 8px 8px 0"><strong style="color:var(--orange);display:block;margin-bottom:4px;font-family:'Space Grotesk',sans-serif">Step 4 — Read the results</strong>Compare banding patterns. A ladder (known sizes) is always run alongside samples. Bands at the same position = same size fragment. Identical patterns = match (used in forensics, paternity, species identification).</div>
+    </div>
+    <div class="callout"><strong>Key Rule to Memorize:</strong>Small DNA fragments → travel FARTHER down the gel (low molecular weight, less resistance). Large DNA fragments → stay CLOSER to the top/wells (high molecular weight, more resistance). If two lanes have the same banding pattern, the DNA samples match!</div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--orange)">🌍 Real-World Applications</h3>
+    <p>Genetic engineering has already transformed medicine, agriculture, and environmental science. Here are the major categories to know for the assessment:</p>
+    <div class="tool-grid">
+      <div class="tool-card tc-orange"><h5>💉 Bacterial Transformation</h5><p>Human genes inserted into bacteria using recombinant DNA. Bacteria then produce human proteins at scale. <strong>Example: Insulin</strong> — before 1982, insulin came from pigs/cows. Now bacteria produce human-identical insulin for millions of diabetics worldwide.</p></div>
+      <div class="tool-card tc-teal"><h5>🌾 GMO Crops</h5><p><strong>Bt corn</strong>: bacterial gene inserted that produces insecticidal protein — reduces pesticide use. <strong>Golden Rice</strong>: modified to produce beta-carotene (Vitamin A precursor) to address malnutrition. <strong>Herbicide-resistant soy</strong>: allows farmers to use weed killers without harming crops.</p></div>
+      <div class="tool-card tc-green"><h5>🧬 Gene Therapy</h5><p>Treating disease by correcting or replacing mutated genes IN patients' cells (not embryos). <strong>Success stories</strong>: Sickle cell disease, some hemophilias, some inherited blindness. Most use modified viruses to deliver correct gene into patient cells.</p></div>
+      <div class="tool-card tc-navy"><h5>🔍 DNA Fingerprinting</h5><p>Uses PCR + gel electrophoresis to create unique DNA "profiles." Each person's DNA has unique variable regions. Applications: forensics (crime scenes), paternity testing, identifying disaster victims, tracing evolutionary relationships. Accuracy: 1 in billions.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--orange)">⚖️ Bioethics — What SHOULD We Do?</h3>
+    <p><span class="key">Bioethics</span> is the study of ethical issues arising from biological and medical research. It asks not just "can we?" but "should we?" As CRISPR makes precise gene editing cheap and fast, these questions have become urgent and real.</p>
+    <p>The critical distinction for the assessment: <strong>somatic gene therapy</strong> (editing genes in a patient's body cells) is widely accepted and already in use. <strong>Germline editing</strong> (editing embryos whose changes will be inherited by all future generations) is highly controversial and currently banned in most countries.</p>
+    <div style="background:#1a1a2e;border-radius:10px;padding:16px;margin:16px 0;color:#C8D8F0;font-size:14px;line-height:1.7">
+      <strong style="display:block;color:#F9D954;margin-bottom:8px;font-family:'Space Grotesk',sans-serif">📰 Case Study: He Jiankui (2018)</strong>
+      A Chinese researcher secretly edited the embryos of twin girls to try to make them resistant to HIV infection. He used CRISPR to disable the CCR5 gene (which HIV uses to enter cells). The babies were born, and the experiment was revealed. He was convicted and sentenced to 3 years in prison. The scientific community widely condemned the work as premature, reckless, and ethically wrong.
+      <div style="margin-top:10px;padding:10px;background:rgba(249,217,84,.1);border-radius:8px;color:#FFF3C0;font-size:13.5px"><strong>Why was it wrong?</strong> (1) The babies never consented. (2) The changes will be passed to THEIR children. (3) The science was not proven safe. (4) There were safer alternatives (IVF screening) to prevent HIV transmission. (5) It sets a precedent for "designer babies."</div>
+    </div>
+  </div>
+</div>
+
+<!-- ② CHECK -->
+<div class="sec" id="check">
+  <div class="sec-hdr">
+    <div class="sec-num">2</div>
+    <div><div class="sec-title">Check for Understanding</div><div class="sec-sub">Based on the reading — click any answer to see detailed feedback</div></div>
+  </div>
+  <div id="mcq"></div>
+</div>
+
+<!-- ③ GEL DEMO -->
+<div class="sec" id="gel">
+  <div class="sec-hdr">
+    <div class="sec-num">3</div>
+    <div><div class="sec-title">Interactive Gel Electrophoresis</div><div class="sec-sub">Crime scene DNA fingerprinting simulation — click Run to separate the DNA</div></div>
+  </div>
+
+  <div class="gel-demo">
+    <h4>🔬 DNA Fingerprinting — Crime Scene</h4>
+    <p>A crime scene DNA sample was collected. Three suspects provided DNA samples. The DNA was cut with restriction enzymes, then run through gel electrophoresis. Click "Run Gel" to see the results — then answer the questions below.</p>
+    <button class="gel-run-btn" id="gel-btn" onclick="runGel()">▶ Run Gel</button>
+    <div class="gel-wrap">
+      <div class="gel-lanes" id="gel-lanes">
+        <!-- built by JS -->
+      </div>
+    </div>
+    <p class="gel-note">↑ Wells (loading end) &nbsp;|&nbsp; DNA travels DOWN toward + electrode. Smaller = farther down.</p>
+    <div id="gel-questions" style="margin-top:20px;display:none">
+      <div style="background:var(--orange-xlt);border-radius:10px;padding:16px">
+        <h5 style="font-family:'Space Grotesk',sans-serif;color:var(--orange);margin-bottom:12px">Analyze the Gel Results</h5>
+        <div id="gq1" style="margin-bottom:14px">
+          <p style="font-size:14px;font-weight:600;margin-bottom:8px;font-family:'Space Grotesk',sans-serif">Which suspect's DNA matches the crime scene sample?</p>
+          <div style="display:flex;flex-direction:column;gap:6px" id="gq1-opts">
+            <button class="opt" id="gq1-0" onclick="gelQ(0,0)"><span class="ltr">A</span>Suspect 1</button>
+            <button class="opt" id="gq1-1" onclick="gelQ(0,1)"><span class="ltr">B</span>Suspect 2</button>
+            <button class="opt" id="gq1-2" onclick="gelQ(0,2)"><span class="ltr">C</span>Suspect 3</button>
+          </div>
+          <div class="fb" id="gfb1"></div>
+        </div>
+        <div id="gq2">
+          <p style="font-size:14px;font-weight:600;margin-bottom:8px;font-family:'Space Grotesk',sans-serif">Why do DNA bands appear in different positions in the gel?</p>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="opt" id="gq2-0" onclick="gelQ2(0)"><span class="ltr">A</span>Because different people have different amounts of DNA</button>
+            <button class="opt" id="gq2-1" onclick="gelQ2(1)"><span class="ltr">B</span>Because DNA fragments of different SIZES travel different distances — smaller fragments travel farther</button>
+            <button class="opt" id="gq2-2" onclick="gelQ2(2)"><span class="ltr">C</span>Because the gel is thicker in some areas</button>
+          </div>
+          <div class="fb" id="gfb2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ ETHICS -->
+<div class="sec" id="ethics">
+  <div class="sec-hdr">
+    <div class="sec-num">4</div>
+    <div><div class="sec-title">Ethics & Criterion D Prep</div><div class="sec-sub">Criterion D asks you to evaluate — not just describe. Practice thinking both sides here.</div></div>
+  </div>
+
+  <div class="ethics-card">
+    <h4>⚖️ The Big Questions — Criterion D Thinking</h4>
+    <p>Criterion D (Reflecting on the Impacts of Science) asks you to evaluate real-world implications. For this unit, you'll need to distinguish between different types of genetic applications and construct a reasoned argument with evidence.</p>
+    <div class="ethics-q"><strong>Q1 — Therapeutic vs. Enhancement</strong>Should editing an embryo to eliminate a disease-causing gene (like cystic fibrosis) be treated differently from editing to select for higher intelligence or athletic ability? What is the difference?</div>
+    <div class="ethics-q"><strong>Q2 — Consent</strong>Germline edits affect not just the person but ALL their future descendants. Those future people cannot consent. Does that matter? How does this differ from other medical decisions parents make for children?</div>
+    <div class="ethics-q"><strong>Q3 — Access & Inequality</strong>If CRISPR-based gene therapies cost $1–3 million per patient (current real price range), what happens if only wealthy individuals can access them? How does this interact with existing social inequalities?</div>
+    <div class="ethics-q"><strong>Q4 — Who Decides?</strong>Currently, individual countries set their own rules. Should there be international regulation of genetic engineering? Who should be in that conversation — scientists, governments, the public, religious leaders, bioethicists?</div>
+  </div>
+
+  <div class="crit-d">
+    <h4>📝 What a Strong Criterion D Response Looks Like</h4>
+    <p>You will be asked to evaluate a genetic technology scenario. Here's what distinguishes score levels:</p>
+    <div class="level"><strong>Levels 1–2</strong>Describes what the technology does without evaluating. "CRISPR can edit genes." No perspective or judgment offered.</div>
+    <div class="level"><strong>Levels 3–4</strong>Identifies some impacts (positive or negative) but does not engage with complexity or multiple perspectives. "CRISPR could cure diseases but might be misused."</div>
+    <div class="level"><strong>Levels 5–6</strong>Evaluates impacts with specific examples. Considers more than one perspective. Begins to weigh evidence. "The He Jiankui case shows that..."</div>
+    <div class="level"><strong>Levels 7–8</strong>Evaluates the impact with nuanced, evidence-based reasoning. Acknowledges competing perspectives. Discusses limits of current knowledge. Distinguishes between types of applications (therapeutic vs. enhancement, somatic vs. germline). Takes a reasoned, defended position.</div>
+    <p style="margin-top:14px;color:#C8D8F0;font-size:13.5px">💡 Tip: The word "evaluate" means make a judgment AND defend it with evidence. Don't just list pros and cons — weigh them and reach a conclusion.</p>
+  </div>
+</div>
+
+<!-- ⑤ FLASHCARDS -->
+<div class="sec" id="cards">
+  <div class="sec-hdr">
+    <div class="sec-num">5</div>
+    <div><div class="sec-title">Vocabulary Flashcards</div><div class="sec-sub">Final term deck — master all of these before April 8</div></div>
+  </div>
+  <div>
+    <div class="fc-progress" id="fc-dots"></div>
+    <p class="fc-hint">👆 Click to flip the card</p>
+    <div class="flashcard" id="fc" onclick="flipFC()">
+      <div class="fc-inner">
+        <div class="fc-front"><div class="fc-lbl">Lesson 4 Term</div><div class="fc-term" id="fc-t">—</div></div>
+        <div class="fc-back"><div class="fc-def" id="fc-d"></div><div class="fc-ex" id="fc-e"></div></div>
+      </div>
+    </div>
+    <div class="fc-ct" id="fc-ct"></div>
+    <div class="fc-acts">
+      <button class="fc-btn again" onclick="markFC(false)">🔄 Again</button>
+      <button class="fc-btn got" onclick="markFC(true)">✅ Got It!</button>
+    </div>
+    <div class="fc-done" id="fc-done">
+      <h3>🎉 Entire Unit 5 Vocabulary — Done!</h3>
+      <p id="fc-msg"></p>
+      <button class="fc-restart" onclick="restartFC()">Restart Deck</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="sum">
+  <h3>✅ Lesson 4 — Key Takeaways</h3>
+  <div class="sum-g">
+    <div class="si"><strong>Restriction Enzymes + Ligase</strong>Restriction enzymes CUT DNA at specific sequences (sticky ends). Ligase JOINS fragments together. Together they make recombinant DNA.</div>
+    <div class="si"><strong>Gel Electrophoresis</strong>Separates by SIZE using electricity. Small = farther. Large = stays near wells. Identical banding patterns = DNA match. Requires a ladder for size reference.</div>
+    <div class="si"><strong>CRISPR-Cas9</strong>Guide RNA directs Cas9 to cut PRECISE DNA location. Cell repairs the cut → delete, correct, or insert sequence. Most powerful gene-editing tool today.</div>
+    <div class="si"><strong>Applications</strong>Bacterial transformation (insulin production), GMO crops (Bt corn, Golden Rice), gene therapy (sickle cell), DNA fingerprinting (forensics, paternity).</div>
+    <div class="si"><strong>Somatic vs. Germline Editing</strong>Somatic = only the patient affected, not inherited. Germline = inherited by ALL future descendants. Germline editing is ethically controversial and mostly banned.</div>
+    <div class="si"><strong>Criterion D</strong>Evaluate = make a JUDGMENT with evidence + consider multiple perspectives + distinguish therapeutic vs. enhancement. Don't just list pros/cons — weigh them.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+(()=>{const d=Math.ceil((new Date('2026-04-08')-new Date())/864e5);document.getElementById('dl').textContent=d>0?d:0;})();
+
+// MCQ
+const QS=[
+  {q:"A scientist wants to insert the human insulin gene into a bacterial plasmid. Which TWO tools work together to accomplish the cut-and-paste process?",opts:["PCR and gel electrophoresis","Restriction enzymes and DNA ligase","CRISPR and recombinant DNA","Guide RNA and Cas9"],ans:1,
+   fb:{c:"✅ Exactly right! Restriction enzymes CUT the DNA at specific sequences, creating compatible 'sticky ends' on both the insulin gene and the plasmid. DNA ligase then JOINS (pastes) the fragments together by forming covalent bonds between the sticky ends. Together they create recombinant DNA.",
+   w:["PCR amplifies (copies) DNA — it doesn't cut or join it. Gel electrophoresis separates DNA by size — also not cutting or joining. Neither of these would insert a gene into a plasmid.","CRISPR-Cas9 is a gene EDITING tool that cuts and edits specific sequences within a genome. 'Recombinant DNA' is the PRODUCT (the result), not the tool used to make it. The tools that create recombinant DNA are restriction enzymes and ligase.","Guide RNA and Cas9 are the components of CRISPR-Cas9, which is indeed a cutting tool. However, CRISPR is used for precise edits within a genome — the traditional insulin-gene-into-bacteria method uses restriction enzymes and ligase. Knowing BOTH methods is important."]}},
+  {q:"In gel electrophoresis, a DNA sample produces bands at 200 bp, 500 bp, and 1000 bp. Which band appears CLOSEST to the loading wells?",opts:["The 200 bp band","The 500 bp band","The 1000 bp band","All bands are at the same position"],ans:2,
+   fb:{c:"✅ Correct! Larger DNA fragments experience more resistance as they move through the gel and therefore travel LESS distance from the wells. The 1000 bp fragment is the largest — it travels the least distance and stays closest to the wells. The 200 bp fragment travels the farthest.",
+   w:["The 200 bp fragment is the SMALLEST — it moves the FASTEST and travels the FARTHEST from the wells. Smallest = farthest from wells (most distance traveled), not closest.","The 500 bp fragment is intermediate in size — it travels a medium distance. The key rule is: smallest → farthest, largest → closest to wells. 500 bp ends up in the middle, not closest.","If all bands were at the same position, electrophoresis would be useless as a separation technique! The entire point is that fragments move different distances based on size. Different sizes → different positions. That's how DNA fingerprinting works."]}},
+  {q:"Bt corn has been genetically modified to produce a protein from the bacterium Bacillus thuringiensis that is toxic to certain insects. This protein normally kills crop-eating caterpillars. What type of genetic engineering created Bt corn?",opts:["Gene therapy — inserting a human gene to improve health","Transgenics — inserting a gene from one species into another species","Cloning — creating genetically identical copies","CRISPR knockout — deleting an existing corn gene"],ans:1,
+   fb:{c:"✅ Right! Bt corn is a transgenic organism — it carries a gene from a completely different species (Bacillus thuringiensis bacteria). The bacterial Bt toxin gene was inserted into the corn genome using recombinant DNA technology. Any organism that carries a gene from another species is called transgenic (or a GMO — genetically modified organism).",
+   w:["Gene therapy refers to treating disease by correcting or inserting genes in patients' cells. Bt corn is not a medical treatment and does not involve human patients. The modification here is agricultural and involves inserting a gene from a bacterium — making it a transgenic organism, not gene therapy.","Cloning produces genetically identical copies of an organism. While Bt corn plants are often grown from clonal seeds, the CREATION of the original Bt corn involved inserting a bacterial gene, which is transgenics/GMO creation — not cloning.","CRISPR knockout removes or disables an existing gene within the same organism. Bt corn ADDS a new gene from a completely different species (a bacterium). Adding a foreign gene is transgenics, not a knockout."]}},
+  {q:"Why is He Jiankui's germline editing experiment considered ethically wrong by the scientific community, even if his intention was to prevent disease?",opts:["CRISPR technology doesn't actually work, so his intentions were misguided","The edited babies will grow up to be immune to HIV, which creates unfair advantages","The changes are heritable by all future descendants, the babies could not consent, safer alternatives existed, and the off-target risks had not been adequately established","Editing for disease prevention is never acceptable — all genetic engineering should be banned"],ans:2,
+   fb:{c:"✅ Excellent — this is the nuanced answer that Criterion D requires! The problem with He Jiankui's experiment was multi-layered: (1) heritable changes affect descendants who can never consent; (2) the science was premature (off-target CRISPR effects were not fully understood); (3) safer, established alternatives existed (IVF preimplantation genetic testing); (4) the girls didn't personally need this protection — their parents were HIV-positive, not the girls themselves.",
+   w:["CRISPR does work — Cas9 did cut the CCR5 gene in the embryos. His babies were born with the intended genetic modification. The issue is not whether the technology functioned, but whether it should have been used at all given the ethical concerns and safety unknowns.","While there's debate about genetic enhancements creating unfair advantages, that's NOT the primary concern raised by the He Jiankui case. The main issues were consent, heritability, scientific safety, and the existence of safer alternatives to prevent HIV transmission.","This is an overreach. The scientific and bioethics community does NOT call for banning all genetic engineering. Somatic gene therapy (editing genes in a patient's own body cells) is widely accepted. The concern is specifically about germline editing (editing embryos whose changes are inherited by future generations) being done prematurely and without proper ethical oversight."]}},
+  {q:"What is the key difference between somatic gene therapy and germline gene editing?",opts:["Somatic therapy uses CRISPR; germline editing uses restriction enzymes","Somatic therapy only works for cancer; germline editing works for all diseases","Somatic therapy affects only the individual patient and is NOT inherited; germline editing affects all future descendants and IS inherited","They are the same thing described from different perspectives"],ans:2,
+   fb:{c:"✅ This is the critical distinction for Criterion D! Somatic gene therapy modifies body cells — the changes stay within that one patient's body and cannot be inherited by their children. Germline editing modifies embryos or egg/sperm cells — the changes become part of the genome and are passed on to every cell of every descendant. This inheritance is what makes germline editing so ethically controversial.",
+   w:["Both somatic therapy and germline editing can use various tools including CRISPR. CRISPR can be used for either type of editing — the distinction is WHICH CELLS are being edited, not which tool is used.","Somatic gene therapy has been used for many genetic conditions beyond cancer — including sickle cell disease, hemophilia, inherited blindness (Leber congenital amaurosis), and more. The distinction is about inheritability, not about which diseases can be treated.","They are fundamentally different in the most important way: inheritability. Somatic therapy = changes stay with ONE person. Germline = changes are passed to ALL descendants. This is why germline editing raises unique ethical questions that somatic therapy does not."]}},
+];
+let qs=[];
+function buildMCQ(){const el=document.getElementById('mcq');QS.forEach((q,qi)=>{qs.push(false);el.innerHTML+=`<div class="mcq-card"><div class="mcq-q"><span class="qn">Q${qi+1}</span>${q.q}</div><div class="mcq-opts">${q.opts.map((o,oi)=>`<button class="opt" id="o${qi}_${oi}" onclick="pick(${qi},${oi})"><span class="ltr">${'ABCD'[oi]}</span><span>${o}</span></button>`).join('')}</div><div class="fb" id="fb${qi}"></div></div>`;});}
+function pick(qi,oi){if(qs[qi])return;qs[qi]=true;const q=QS[qi];document.querySelectorAll(`[id^="o${qi}_"]`).forEach(b=>b.classList.add('locked'));const fb=document.getElementById('fb'+qi);if(oi===q.ans){document.getElementById(`o${qi}_${oi}`).classList.add('correct');fb.className='fb show correct';fb.innerHTML=`<div class="fb-h">✅ Correct!</div>${q.fb.c}`;}else{document.getElementById(`o${qi}_${oi}`).classList.add('wrong');document.getElementById(`o${qi}_${q.ans}`).classList.add('correct');fb.className='fb show wrong';fb.innerHTML=`<div class="fb-h">❌ Not quite</div>${q.fb.w[oi]}`;}}
+
+// GEL ELECTROPHORESIS
+const LANE_HEIGHT = 280;
+const lanes_data = [
+  {label:"Ladder",color:"#9CA3AF",bands:[{bp:1500,pos:0.15},{bp:1000,pos:0.3},{bp:500,pos:0.55},{bp:250,pos:0.75},{bp:100,pos:0.92}]},
+  {label:"Crime\nScene",color:"#F97316",bands:[{bp:750,pos:0.42},{bp:400,pos:0.66}]},
+  {label:"Suspect\n1",color:"#60A5FA",bands:[{bp:900,pos:0.35},{bp:300,pos:0.78}]},
+  {label:"Suspect\n2",color:"#34D399",bands:[{bp:750,pos:0.42},{bp:400,pos:0.66}]},
+  {label:"Suspect\n3",color:"#C084FC",bands:[{bp:1100,pos:0.28},{bp:200,pos:0.86}]},
+];
+let gelRan=false;
+function buildGel(){
+  const cont=document.getElementById('gel-lanes');cont.innerHTML='';
+  lanes_data.forEach((lane,li)=>{
+    const laneDiv=document.createElement('div');laneDiv.className='gel-lane';laneDiv.style.flex='1';
+    const lbl=document.createElement('div');lbl.className='lane-label';lbl.textContent=lane.label;lbl.style.whiteSpace='pre-line';
+    const well=document.createElement('div');well.className='lane-well';
+    const track=document.createElement('div');track.className='lane-track';track.style.height=LANE_HEIGHT+'px';track.style.position='relative';
+    lane.bands.forEach((band,bi)=>{
+      const b=document.createElement('div');b.className='band';b.id=`b-${li}-${bi}`;
+      b.style.top=(band.pos*LANE_HEIGHT)+'px';b.style.background=lane.color;
+      if(li===0){const lbl2=document.createElement('span');lbl2.className='band-label';lbl2.textContent=band.bp+'bp';lbl2.style.top='0';b.appendChild(lbl2);}
+      track.appendChild(b);
+    });
+    laneDiv.appendChild(lbl);laneDiv.appendChild(well);laneDiv.appendChild(track);
+    cont.appendChild(laneDiv);
+  });
+}
+function runGel(){
+  if(gelRan)return;gelRan=true;
+  document.getElementById('gel-btn').textContent='✅ Gel Running...';
+  document.getElementById('gel-btn').disabled=true;
+  lanes_data.forEach((lane,li)=>{
+    lane.bands.forEach((band,bi)=>{
+      setTimeout(()=>{const b=document.getElementById(`b-${li}-${bi}`);if(b)b.classList.add('show');},200+li*80+bi*120);
+    });
+  });
+  setTimeout(()=>{document.getElementById('gel-questions').style.display='block';document.getElementById('gel-btn').textContent='✅ Gel Complete';},1800);
+}
+let gelQ1done=false,gelQ2done=false;
+function gelQ(qi,oi){
+  if(gelQ1done)return;gelQ1done=true;
+  document.querySelectorAll('#gq1-opts .opt').forEach(b=>b.classList.add('locked'));
+  const fb=document.getElementById('gfb1');
+  if(oi===1){document.getElementById('gq1-1').classList.add('correct');fb.className='fb show correct';fb.innerHTML='<div class="fb-h">✅ Correct!</div>Suspect 2\'s banding pattern is IDENTICAL to the crime scene sample — both show bands at approximately 750 bp and 400 bp. Suspect 1 has bands at 900 bp and 300 bp (different). Suspect 3 has bands at 1100 bp and 200 bp (different). Matching banding pattern = match in DNA fingerprinting.';}
+  else{document.getElementById(`gq1-${oi}`).classList.add('wrong');document.getElementById('gq1-1').classList.add('correct');fb.className='fb show wrong';fb.innerHTML='<div class="fb-h">❌ Not quite</div>Compare the banding positions carefully. The crime scene has two bands. Find which suspect\'s bands are at the SAME positions. Suspect 2\'s bands are at identical positions to the crime scene sample.';}
+}
+function gelQ2(oi){
+  if(gelQ2done)return;gelQ2done=true;
+  document.querySelectorAll('#gq2 .opt').forEach(b=>b.classList.add('locked'));
+  const fb=document.getElementById('gfb2');
+  if(oi===1){document.getElementById('gq2-1').classList.add('correct');fb.className='fb show correct';fb.innerHTML='<div class="fb-h">✅ Exactly right!</div>Gel electrophoresis separates DNA by SIZE. DNA is negatively charged and moves toward the positive electrode. Smaller fragments experience less friction and move faster — ending up farther from the wells. Larger fragments move slowly and stay near the top. The result: a unique banding pattern determined by fragment sizes.';}
+  else{document.getElementById(`gq2-${oi}`).classList.add('wrong');document.getElementById('gq2-1').classList.add('correct');fb.className='fb show wrong';fb.innerHTML='<div class="fb-h">❌ Not quite</div>Gel thickness doesn\'t vary, and the amount of DNA loaded affects band INTENSITY (brightness), not position. Bands appear at different positions because DNA fragments of different SIZES travel different distances based on their molecular weight. Smaller = farther.';}
+}
+
+// FLASHCARDS
+const CARDS=[
+  {t:"Genetic Engineering",d:"The deliberate modification of an organism's DNA to change its traits using biotechnology tools.",e:"Inserting the human insulin gene into bacteria to produce human insulin"},
+  {t:"Restriction Enzyme",d:"A molecular 'scissors' enzyme that cuts DNA at specific short nucleotide sequences (recognition sites).",e:"EcoRI cuts at GAATTC sequences — same enzyme used in every lab worldwide"},
+  {t:"DNA Ligase",d:"The molecular 'glue' enzyme that joins DNA fragments together by forming bonds between their sticky ends.",e:"Used AFTER restriction enzymes to seal recombinant DNA constructs"},
+  {t:"Recombinant DNA",d:"DNA created by combining sequences from two or more different sources, often different species.",e:"Human insulin gene inserted into a bacterial plasmid = recombinant DNA"},
+  {t:"Plasmid",d:"A small circular DNA molecule found in bacteria — commonly used as a vector to carry foreign genes into host cells.",e:"Restriction enzymes cut open the plasmid; ligase seals the new gene in"},
+  {t:"Transgenic Organism",d:"An organism that has been given a gene from a DIFFERENT species.",e:"Bt corn (bacterial gene inserted), GloFish (jellyfish fluorescent gene inserted)"},
+  {t:"GMO",d:"Genetically Modified Organism — an organism whose genome has been altered through biotechnology.",e:"Bt corn, Golden Rice, herbicide-resistant soybeans, GloFish"},
+  {t:"PCR",d:"Polymerase Chain Reaction — a technique that amplifies (copies) a specific DNA sequence into millions of copies.",e:"Used for COVID testing, forensics, paternity testing — works from tiny amounts of DNA"},
+  {t:"Gel Electrophoresis",d:"Technique that separates DNA fragments by SIZE using electric current through a gel. Smaller = farther.",e:"Produces banding patterns used to compare DNA samples (DNA fingerprinting)"},
+  {t:"DNA Fingerprinting",d:"Using PCR + gel electrophoresis to create a unique DNA profile by comparing banding patterns.",e:"Forensics (crime scenes), paternity testing, disaster victim ID — accuracy: 1 in billions"},
+  {t:"CRISPR-Cas9",d:"A precise gene-editing system: guide RNA directs Cas9 enzyme to cut at a specific DNA sequence, allowing deletion, correction, or insertion.",e:"Used to try to cure sickle cell disease — guide RNA finds the sickle cell mutation; Cas9 cuts it"},
+  {t:"Gene Therapy",d:"Treating disease by correcting or replacing mutated genes in a patient's cells (somatic — NOT inherited).",e:"Sickle cell gene therapy: patient's own cells are extracted, edited with CRISPR, reinfused"},
+  {t:"Somatic Gene Editing",d:"Editing genes in body (somatic) cells — changes affect only that patient and CANNOT be inherited by their children.",e:"Currently accepted and in clinical use for several diseases"},
+  {t:"Germline Gene Editing",d:"Editing genes in embryos or gametes — changes ARE inherited by all future descendants. Highly controversial, mostly banned.",e:"He Jiankui (2018) edited embryos — widely condemned; he went to prison"},
+  {t:"Bioethics",d:"The study of ethical issues arising from biological and medical research — asks 'should we?' not just 'can we?'",e:"Key question: therapeutic editing (cure disease) vs. enhancement editing (design traits)"},
+  {t:"Bt Corn",d:"A GMO crop that carries a bacterial gene (Bacillus thuringiensis) making it toxic to crop-eating insects, reducing pesticide use.",e:"The bacterial toxin gene is expressed in the corn's cells — insect eats corn → insect dies"},
+  {t:"Golden Rice",d:"A GMO crop engineered to produce beta-carotene (Vitamin A precursor) to address malnutrition in developing countries.",e:"Three genes from daffodil and bacteria inserted to enable beta-carotene production"},
+];
+let deck=[],known=[],cur=0;
+function initFC(){deck=[...Array(CARDS.length).keys()];known=new Array(CARDS.length).fill(null);cur=0;dots();showFC();document.getElementById('fc-done').style.display='none';document.getElementById('fc').style.display='block';document.querySelector('.fc-acts').style.display='flex';document.querySelector('.fc-hint').style.display='block';document.getElementById('fc-ct').style.display='block';}
+function dots(){const el=document.getElementById('fc-dots');el.innerHTML='';CARDS.forEach((_,i)=>{const d=document.createElement('div');d.className='fc-dot'+(known[i]===true?' known':known[i]===false?' studying':'');el.appendChild(d);});}
+function showFC(){if(!deck.length){doneFCs();return;}const c=CARDS[deck[cur%deck.length]];document.getElementById('fc-t').textContent=c.t;document.getElementById('fc-d').textContent=c.d;document.getElementById('fc-e').textContent=c.e||'';document.getElementById('fc-ct').textContent=`Card ${(cur%deck.length)+1} of ${deck.length}`;document.getElementById('fc').classList.remove('flipped');}
+function flipFC(){document.getElementById('fc').classList.toggle('flipped');}
+function markFC(ok){if(!deck.length)return;const ci=deck[cur%deck.length];known[ci]=ok;if(ok)deck=deck.filter(i=>i!==ci);else cur++;dots();if(!deck.length){doneFCs();return;}cur=cur%deck.length;showFC();}
+function doneFCs(){document.getElementById('fc-done').style.display='block';document.getElementById('fc').style.display='none';document.querySelector('.fc-acts').style.display='none';document.querySelector('.fc-hint').style.display='none';document.getElementById('fc-ct').style.display='none';document.getElementById('fc-msg').textContent=`You mastered ${known.filter(k=>k===true).length} of ${CARDS.length} terms. That's the whole Lesson 4 deck — you're ready for April 8!`;}
+function restartFC(){initFC();}
+
+buildMCQ();buildGel();initFC();
+</script>
+
+<!-- ══ GLOSSARY DRAWER ══ -->
+<style>
+
+/* ── GLOSSARY DRAWER ── */
+.gloss-fab{position:fixed;bottom:24px;right:24px;z-index:500;width:56px;height:56px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}
+.gloss-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,0,0,.28)}
+.gloss-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:501;opacity:0;pointer-events:none;transition:opacity .25s}
+.gloss-overlay.open{opacity:1;pointer-events:all}
+.gloss-drawer{position:fixed;bottom:0;right:0;width:min(480px,100vw);height:80vh;border-radius:20px 20px 0 0;z-index:502;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.32,.72,0,1);overflow:hidden;box-shadow:0 -8px 40px rgba(0,0,0,.2)}
+.gloss-drawer.open{transform:translateY(0)}
+.gloss-header{padding:18px 20px 14px;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.gloss-header h3{font-size:17px;font-weight:700;flex:1}
+.gloss-close{width:32px;height:32px;border-radius:50%;border:none;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.08)}
+.gloss-search-wrap{padding:0 16px 12px;flex-shrink:0}
+.gloss-search{width:100%;padding:10px 14px 10px 36px;border-radius:10px;border:2px solid transparent;font-size:14px;font-family:inherit;transition:border-color .15s;outline:none}
+.gloss-search-icon{position:absolute;left:28px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.gloss-search-rel{position:relative}
+.gloss-filter-row{padding:0 16px 12px;display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.gloss-filter{padding:5px 12px;border-radius:20px;border:1.5px solid;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.gloss-body{flex:1;overflow-y:auto;padding:0 8px 16px}
+.gloss-group-label{padding:8px 12px 4px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:monospace;position:sticky;top:0}
+.gloss-item{padding:12px 14px;margin:3px 4px;border-radius:10px;cursor:pointer;transition:background .12s;border:1px solid transparent}
+.gloss-item:hover{border-color:rgba(0,0,0,.08)}
+.gloss-term{font-size:14px;font-weight:700;margin-bottom:4px}
+.gloss-def{font-size:13.5px;line-height:1.55}
+.gloss-ex{font-size:12px;font-style:italic;margin-top:3px}
+.gloss-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700;font-family:monospace;margin-left:6px;letter-spacing:.3px}
+.gloss-empty{text-align:center;padding:40px 20px;font-size:14px}
+.gloss-count{font-size:11px;font-family:monospace;padding:3px 9px;border-radius:99px;font-weight:700}
+
+.gloss-drawer{background:#FFF8F4}
+.gloss-header{background:#B84F00;color:#fff}
+.gloss-header h3{color:#fff}
+.gloss-close{color:#fff;background:rgba(255,255,255,.15)}
+.gloss-close:hover{background:rgba(255,255,255,.25)}
+.gloss-search{background:#fff;color:#0F1B2D;font-family:inherit}
+.gloss-search:focus{border-color:#B84F00}
+.gloss-group-label{color:#B84F00;background:transparent}
+.gloss-item:hover{background:rgba(0,0,0,.04)!important}
+</style>
+
+<button class="gloss-fab" id="gloss-fab" onclick="openGloss()" title="Open Glossary">📖</button>
+<div class="gloss-overlay" id="gloss-overlay" onclick="closeGloss()"></div>
+<div class="gloss-drawer" id="gloss-drawer">
+  <div class="gloss-header">
+    <h3 id="gloss-title">Lesson 4 Glossary</h3>
+    <span class="gloss-count" id="gloss-count"></span>
+    <button class="gloss-close" onclick="closeGloss()">✕</button>
+  </div>
+  <div class="gloss-search-wrap">
+    <div class="gloss-search-rel">
+      <span class="gloss-search-icon">🔍</span>
+      <input class="gloss-search" id="gloss-search" type="text" placeholder="Search terms..." oninput="renderGloss()" autocomplete="off">
+    </div>
+  </div>
+  <div class="gloss-filter-row" id="gloss-filters"></div>
+  <div class="gloss-body" id="gloss-body"></div>
+</div>
+
+<script>
+const GLOSS_FAB_BG="#B84F00";
+const GLOSS_INK="#0F1B2D";
+const GLOSS_MUTED="#6B7280";
+const GLOSS_GROUPS={"tools":{label:'Molecular Tools',short:'Tools',color:'#B84F00',bg:'#FFF0E5',terms:[{term:'Genetic Engineering',def:"The deliberate modification of an organism's DNA to change its traits using biotechnology tools.",ex:'Inserting the human insulin gene into bacteria to mass-produce insulin'},{term:'Restriction Enzyme',def:"A molecular 'scissors' enzyme that cuts DNA at specific short nucleotide RECOGNITION SEQUENCES, creating sticky ends.",ex:'EcoRI cuts at GAATTC sequences — the same enzyme used in labs worldwide'},{term:'DNA Ligase',def:"The molecular 'glue' enzyme that JOINS DNA fragments together by forming covalent bonds at their sticky ends.",ex:'Used AFTER restriction enzymes to seal recombinant DNA constructs'},{term:'Recombinant DNA',def:'DNA created by COMBINING sequences from two or more different sources — often different species.',ex:'Human insulin gene ligated into a bacterial plasmid = recombinant DNA'},{term:'Plasmid',def:'A small circular DNA molecule found in bacteria, used as a VECTOR to carry foreign genes into host cells.',ex:'Plasmid is cut open with restriction enzyme → gene inserted → ligase seals it'},{term:'PCR',def:'Polymerase Chain Reaction — amplifies a tiny DNA sample into MILLIONS OF COPIES within hours.',ex:'Used in COVID-19 testing, forensics, paternity testing — needs only trace DNA'},{term:'CRISPR-Cas9',def:'A precise gene-editing system where a GUIDE RNA directs Cas9 enzyme to cut at a specific DNA sequence — allowing deletion, correction, or insertion.',ex:'Used in sickle cell disease gene therapy trials'}]},"gels":{label:'Gel Electrophoresis & Fingerprinting',short:'Gels',color:'#1A6B3C',bg:'#E6F4EA',terms:[{term:'Gel Electrophoresis',def:'A technique that separates DNA fragments by SIZE using electric current through a gel. SMALLER fragments travel FARTHER from the wells.',ex:'Produces banding patterns used to compare DNA samples'},{term:'DNA Fingerprinting',def:'Using PCR + gel electrophoresis to create a unique DNA profile by comparing banding patterns. Accuracy: 1 in billions.',ex:'Forensics (crime scenes), paternity testing, disaster victim identification'},{term:'DNA Ladder',def:'A reference sample of DNA fragments of KNOWN SIZES run alongside samples in gel electrophoresis — used to identify band sizes.',ex:'Always run a ladder in every gel so you can read band sizes'}]},"applications":{label:'Applications',short:'Apps',color:'#1B3A6B',bg:'#EBF0FA',terms:[{term:'Transgenic Organism',def:'An organism that has been given a gene from a DIFFERENT SPECIES using recombinant DNA technology.',ex:'Bt corn (bacterial toxin gene), GloFish (jellyfish fluorescent gene)'},{term:'GMO',def:'Genetically Modified Organism — an organism whose genome has been altered through biotechnology.',ex:'Bt corn, Golden Rice, herbicide-resistant soy'},{term:'Bt Corn',def:'A GMO crop carrying a gene from Bacillus thuringiensis bacteria that produces a protein toxic to crop-eating insects — reducing pesticide use.',ex:'The bacterial toxin gene is expressed in corn cells — insect eats corn → insect dies'},{term:'Golden Rice',def:'A GMO rice engineered to produce beta-carotene (Vitamin A precursor) to address Vitamin A deficiency in developing countries.',ex:'Three genes from daffodil and bacteria inserted to enable beta-carotene production'},{term:'Gene Therapy',def:"Treating disease by CORRECTING or REPLACING a mutated gene in a patient's cells. Somatic — NOT inherited by offspring.",ex:'Sickle cell, hemophilia, and inherited blindness in clinical trials'}]},"ethics":{label:'Bioethics',short:'Ethics',color:'#5535A3',bg:'#EDE7F6',terms:[{term:'Bioethics',def:"The study of ethical questions arising from biological and medical research — asks 'should we?' not just 'can we?'",ex:'Therapeutic vs. enhancement editing; consent; access; who decides?'},{term:'Somatic Gene Editing',def:'Editing genes in BODY CELLS — changes affect only that patient and CANNOT be inherited by their children. Currently accepted clinically.',ex:"Editing a patient's extracted stem cells for sickle cell, then reinfusing them"},{term:'Germline Gene Editing',def:'Editing genes in EMBRYOS or GAMETES — changes ARE inherited by all future descendants. Ethically controversial; mostly banned.',ex:'He Jiankui (2018) edited embryos — widely condemned; sentenced to 3 years prison'}]}};
+
+function openGloss(){document.getElementById('gloss-overlay').classList.add('open');document.getElementById('gloss-drawer').classList.add('open');document.getElementById('gloss-search').focus();}
+function closeGloss(){document.getElementById('gloss-overlay').classList.remove('open');document.getElementById('gloss-drawer').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGloss();});
+
+let glossActiveFilter='all';
+
+function initGloss(){
+  const fc=document.getElementById('gloss-filters');
+  const filters=[{id:'all',label:'All Terms'},...Object.keys(GLOSS_GROUPS).map(g=>({id:g,label:GLOSS_GROUPS[g].label}))];
+  fc.innerHTML=filters.map(f=>`<button class="gloss-filter" style="background:${f.id==='all'?GLOSS_FAB_BG:'rgba(0,0,0,.06)'};color:${f.id==='all'?'#fff':GLOSS_INK};border-color:${f.id==='all'?GLOSS_FAB_BG:'transparent'}" id="gf-${f.id}" onclick="setGlossFilter('${f.id}')">${f.label}</button>`).join('');
+  document.getElementById('gloss-fab').style.background=GLOSS_FAB_BG;
+  document.getElementById('gloss-count').style.background=GLOSS_FAB_BG+'22';
+  document.getElementById('gloss-count').style.color=GLOSS_FAB_BG;
+  renderGloss();
+}
+
+function setGlossFilter(f){
+  glossActiveFilter=f;
+  document.querySelectorAll('.gloss-filter').forEach(b=>{
+    const isActive=b.id==='gf-'+f;
+    b.style.background=isActive?GLOSS_FAB_BG:'rgba(0,0,0,.06)';
+    b.style.color=isActive?'#fff':GLOSS_INK;
+    b.style.borderColor=isActive?GLOSS_FAB_BG:'transparent';
+  });
+  renderGloss();
+}
+
+function renderGloss(){
+  const q=document.getElementById('gloss-search').value.toLowerCase().trim();
+  const body=document.getElementById('gloss-body');
+  let html='',count=0;
+  Object.entries(GLOSS_GROUPS).forEach(([gid,group])=>{
+    if(glossActiveFilter!=='all'&&glossActiveFilter!==gid)return;
+    const items=group.terms.filter(t=>!q||(t.term+' '+t.def+(t.ex||'')).toLowerCase().includes(q));
+    if(!items.length)return;
+    html+=`<div class="gloss-group-label" style="color:${group.color};background:${group.bg}">${group.label}</div>`;
+    items.forEach(t=>{
+      count++;
+      html+=`<div class="gloss-item" style="background:${group.bg}22">
+        <div class="gloss-term" style="color:${group.color}">${t.term}<span class="gloss-badge" style="background:${group.bg};color:${group.color}">${group.short}</span></div>
+        <div class="gloss-def" style="color:${GLOSS_INK}">${t.def}</div>
+        ${t.ex?`<div class="gloss-ex" style="color:${GLOSS_MUTED}">e.g. ${t.ex}</div>`:''}
+      </div>`;
+    });
+  });
+  if(!count)html=`<div class="gloss-empty" style="color:${GLOSS_MUTED}">No terms match "<strong>${q}</strong>"</div>`;
+  body.innerHTML=html;
+  document.getElementById('gloss-count').textContent=count+' terms';
+}
+
+initGloss();
+
+</script>
+
+</body>
+</html>
